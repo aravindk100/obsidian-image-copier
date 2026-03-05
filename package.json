@@ -1,0 +1,85 @@
+{
+  "name": "obsidian-image-copier",
+  "displayName": "Obsidian Image Copier for Copilot",
+  "description": "Copy embedded images from Obsidian markdown to clipboard for pasting into Copilot chat",
+  "version": "0.2.1",
+  "publisher": "aravindkr",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "obsidian-image-copier.copyImageToClipboard",
+        "title": "Obsidian Images: Copy to Clipboard for Copilot"
+      },
+      {
+        "command": "obsidian-image-copier.copyAndOpenChat",
+        "title": "Obsidian Images: Copy and Open Copilot Chat"
+      },
+      {
+        "command": "obsidian-image-copier.copyAllImages",
+        "title": "Obsidian Images: Copy ALL Images to Clipboard"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "obsidian-image-copier.copyAndOpenChat",
+        "key": "ctrl+shift+i",
+        "when": "editorTextFocus && editorLangId == markdown"
+      },
+      {
+        "command": "obsidian-image-copier.copyAllImages",
+        "key": "ctrl+shift+alt+i",
+        "when": "editorTextFocus && editorLangId == markdown"
+      }
+    ],
+    "configuration": {
+      "title": "Obsidian Image Copier",
+      "properties": {
+        "obsidianImageCopier.attachmentsFolder": {
+          "type": "string",
+          "default": "Attachments",
+          "description": "Relative path to the attachments folder from workspace root"
+        },
+        "obsidianImageCopier.showPreview": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show image preview in quick pick"
+        },
+        "obsidianImageCopier.autoOpenChat": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically open Copilot chat after copying image"
+        }
+      }
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "obsidian-image-copier.copyAndOpenChat",
+          "when": "editorLangId == markdown",
+          "group": "copilot"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}
